@@ -10,9 +10,8 @@ import WebKit
 
 struct ViewMenu: Menu {
     let isToolbarVisible = Binding(get: { UserSetting.toolbarVisibility == .visible }, set: { UserSetting.toolbarVisibility = $0 ? .visible : .hidden })
-    let isTranslucencyEnabled = Binding(get: { UserSetting.translucencyEnabled }, set: { UserSetting.translucencyEnabled = $0 })
+    let isTranslucencyEnabled = Binding(get: { UserSetting.translucencyEnabled }, set: { UserSetting.setTranslucencyEnabled($0) })
     let translucencyMode = Binding(get: { UserSetting.translucencyMode }, set: { UserSetting.translucencyMode = $0 })
-    let opacityPercentage = Binding(get: { UserSetting.opacityPercentage }, set: { UserSetting.opacityPercentage = $0 })
     
     var body: Menu {
         List {
@@ -38,15 +37,16 @@ struct ViewMenu: Menu {
                     .keyboardShortcut(.command, "-")
             }
             Section {
-                Button("Opaque", action: { UserSetting.opacityPercentage = 100 })
+                Toggle("Translucency", isOn: isTranslucencyEnabled)
+                Button("Opaque", action: { UserSetting.translucencyEnabled = false })
                     .keyboardShortcut([.command, .option], "0")
-                    .disabled(UserSetting.opacityPercentage == 100)
-                Button("Increase Opacity", action: { UserSetting.opacityPercentage += 10 })
+                    .disabled(!UserSetting.translucencyEnabled || UserSetting.opacityPercentage >= 100)
+                Button("Increase Opacity", action: { UserSetting.adjustOpacity(by: 10) })
                     .keyboardShortcut([.command, .option], "+")
                     .disabled(UserSetting.opacityPercentage == 100)
-                Button("Decrease Opacity", action: { UserSetting.opacityPercentage -= 10 })
+                Button("Decrease Opacity", action: { UserSetting.adjustOpacity(by: -10) })
                     .keyboardShortcut([.command, .option], "-")
-                    .disabled(UserSetting.opacityPercentage == 10)
+                    .disabled(UserSetting.translucencyEnabled && UserSetting.opacityPercentage <= 10)
                 Picker(selection: translucencyMode, [
                     .always: "Always",
                     .mouseOver: "Mouse Over",

@@ -11,23 +11,24 @@ import Cocoa
 struct Button: PrimitiveMenu {
     enum Action {
         case selector(Selector)
-        case closure(perform: () -> Void, disabled: Bool)
+        case closure(perform: () -> Void, disabled: () -> Bool)
     }
     class Coordinator: NSObject, NSMenuItemValidation {
         let action: () -> Void
-        let disabled: Bool
+        let disabled: () -> Bool
         
-        init(action: @escaping () -> Void, disabled: Bool) {
+        init(action: @escaping () -> Void, disabled: @escaping () -> Bool) {
             self.action = action
             self.disabled = disabled
         }
 
         @objc func performAction(_ sender: NSMenuItem) {
+            guard !disabled() else { return }
             action()
         }
 
         func validateMenuItem(_ menuItem: NSMenuItem) -> Bool {
-            !disabled
+            !disabled()
         }
     }
     
@@ -45,7 +46,7 @@ struct Button: PrimitiveMenu {
 
     init(_ title: String, action: @escaping () -> Void) {
         self.title = title
-        self.action = .closure(perform: action, disabled: false)
+        self.action = .closure(perform: action, disabled: { false })
     }
     
     func keyboardShortcut(_ modifiers: NSEvent.ModifierFlags, _ key: Character) -> Button {
@@ -61,7 +62,7 @@ struct Button: PrimitiveMenu {
         return copy
     }
     
-    func disabled(_ disabled: Bool) -> Button {
+    func disabled(_ disabled: @autoclosure @escaping () -> Bool) -> Button {
         guard case .closure(let perform, _) = action else {
             preconditionFailure("disabled cannot be used with Selector")
         }

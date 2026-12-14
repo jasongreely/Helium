@@ -7,8 +7,6 @@
 //
 
 import AppKit
-import OpenCombine
-import OpenCombineFoundation
 import WebKit
 
 class HeliumWindowController: NSWindowController, NSWindowDelegate {
@@ -32,13 +30,13 @@ class HeliumWindowController: NSWindowController, NSWindowDelegate {
         toolbar = BrowserToolbar(model: BrowserToolbar.Model(
             directionalNagivationButtonsModel: DirectionalNavigationButtonsToolbarItem.Model(
                 observeCanGoBack: { handler in
-                    self.webViewController.webView.observe(\.canGoBack, options: [.initial, .new]) { webView, change in
-                        handler(change.newValue!)
+                    webController.webView.observe(\.canGoBack, options: [.initial, .new]) { webView, change in
+                        handler(webView.canGoBack)
                     }
                 },
                 observeCanGoForward: { handler in
-                    self.webViewController.webView.observe(\.canGoForward, options: [.initial, .new]) { webView, change in
-                        handler(change.newValue!)
+                    webController.webView.observe(\.canGoForward, options: [.initial, .new]) { webView, change in
+                        handler(webView.canGoForward)
                     }
                 },
                 backForwardList: webViewController.webView.backForwardList,
@@ -46,17 +44,17 @@ class HeliumWindowController: NSWindowController, NSWindowDelegate {
             ),
             searchFieldModel: SearchFieldToolbarItem.Model(
                 observeLocation: { handler in
-                    self.webViewController.webView.observe(\.url, options: [.initial, .new]) { webView, change in
-                        handler(change.newValue!)
+                    webController.webView.observe(\.url, options: [.initial, .new]) { webView, change in
+                        handler(webView.url)
                     }
                 },
                 navigateWithSearchTerm: { searchTerm in webController.loadAlmostURL(searchTerm) }
             ),
             zoomVideoToolbarButtonModel: ZoomVideoButtonToolbarItem.Model(
-                zoomVideo: { self.webViewController.zoomVideo() }
+                zoomVideo: { [weak webController] in webController?.zoomVideo() }
             ),
             hideToolbarButtonModel: HideToolbarButtonToolbarItem.Model(
-                hideToolbar: { self.toolbarVisibility = .hidden }
+                hideToolbar: { [weak self] in self?.toolbarVisibility = .hidden }
             )
         ))
         
@@ -66,25 +64,9 @@ class HeliumWindowController: NSWindowController, NSWindowDelegate {
         NotificationCenter.default.addObserver(self, selector: #selector(HeliumWindowController.didBecomeActive), name: NSApplication.didBecomeActiveNotification, object: nil)
         NotificationCenter.default.addObserver(self, selector: #selector(HeliumWindowController.willResignActive), name: NSApplication.willResignActiveNotification, object: nil)
                 
-        cancellables.append(UserSetting.$disabledFullScreenFloat.sink { [unowned self] disabledFullScreenFloat in
-            if disabledFullScreenFloat {
-                self.window!.collectionBehavior.remove(.canJoinAllSpaces)
-                self.window!.collectionBehavior.insert(.moveToActiveSpace)
-            } else {
-                self.window!.collectionBehavior.remove(.moveToActiveSpace)
-                self.window!.collectionBehavior.insert(.canJoinAllSpaces)
-            }
-        })
-        cancellables.append(UserSetting.$translucencyMode.sink { [unowned self] _ in
-            self.updateTranslucency()
-        })
-        cancellables.append(UserSetting.$translucencyEnabled.sink { [unowned self] _ in
-            self.updateTranslucency()
-        })
-        cancellables.append(UserSetting.$opacityPercentage.sink { [unowned self] _ in
-            self.updateTranslucency()
-        })
-        cancellables.append(UserSetting.$toolbarVisibility.assign(to: \.toolbarVisibility, on: self))
+        NotificationCenter.default.addObserver(self, selector: #selector(settingsDidChange),
+                                               name: .heliumSettingsDidChange, object: nil)
+        settingsDidChange()
     }
     
     var toolbarVisibility: ToolbarVisibility = UserSetting.toolbarVisibility {
@@ -126,30 +108,46 @@ class HeliumWindowController: NSWindowController, NSWindowDelegate {
     }
     
     func updateTranslucency() {
-        if !NSApplication.shared.isActive {
-            window!.ignoresMouseEvents = shouldBeTranslucentForMouseState
-        }
-        if shouldBeTranslucentForMouseState {
-            window!.animator().alphaValue = CGFloat(UserSetting.opacityPercentage) / 100
-            window!.isOpaque = false
-        }
-        else {
-            window!.isOpaque = true
-            window!.animator().alphaValue = 1
-        }
+        guard let window else { return }
+        let translucent = shouldBeTranslucentForMouseState && UserSetting.opacityPercentage < 100
+        let alpha: CGFloat = translucent ? CGFloat(min(100, max(10, UserSetting.opacityPercentage))) / 100 : 1
+        window.ignoresMouseEvents = !NSApplication.shared.isActive && translucent
+        // Avoid restarting compositor animations on repeated tracking/settings events.
+        guard window.alphaValue != alpha || window.isOpaque != !translucent else { return }
+        window.isOpaque = !translucent
+        window.alphaValue = alpha
+        InteractionLog.shared.record("window.compositing", [
+            "window": String(window.windowNumber), "alpha": String(Double(alpha)),
+            "opaque": String(window.isOpaque), "clickThrough": String(window.ignoresMouseEvents),
+            "enabled": String(UserSetting.translucencyEnabled),
+            "percentage": String(UserSetting.opacityPercentage), "mode": UserSetting.translucencyMode.rawValue
+        ])
     }
     
     // MARK: Window lifecycle
     
-    var cancellables: [AnyCancellable] = []
+    @objc private func settingsDidChange() {
+        guard let window else { return }
+        if UserSetting.disabledFullScreenFloat {
+            window.collectionBehavior.remove(.canJoinAllSpaces)
+            window.collectionBehavior.insert(.moveToActiveSpace)
+        } else {
+            window.collectionBehavior.remove(.moveToActiveSpace)
+            window.collectionBehavior.insert(.canJoinAllSpaces)
+        }
+        toolbarVisibility = UserSetting.toolbarVisibility
+        updateTranslucency()
+    }
 
     // MARK: Mouse events
     override func mouseEntered(with event: NSEvent) {
+        guard !mouseOver else { return }
         mouseOver = true
         updateTranslucency()
     }
     
     override func mouseExited(with event: NSEvent) {
+        guard mouseOver else { return }
         mouseOver = false
         updateTranslucency()
     }
@@ -208,20 +206,7 @@ class HeliumWindowController: NSWindowController, NSWindowDelegate {
         alert.addButton(withTitle: "Cancel")
         alert.beginSheetModal(for: self.window!, completionHandler: { response in
             if response == .alertFirstButtonReturn {
-                var text = (alert.accessoryView as! NSTextField).stringValue
-                
-                // Add prefix if necessary
-                if !(text.lowercased().hasPrefix("http://") || text.lowercased().hasPrefix("https://")) {
-                    text = "http://" + text
-                }
-
-                // Save to defaults if valid. Else, use Helium default page
-                if self.validateURL(text) {
-                    UserSetting.homePageURL = text
-                }
-                else{
-                    UserSetting.homePageURL = nil
-                }
+                UserSetting.homePageURL = BrowserURL.parse(urlField.stringValue)?.absoluteString
             }
         })
     }
@@ -230,11 +215,7 @@ class HeliumWindowController: NSWindowController, NSWindowDelegate {
 
 
     func validateURL(_ stringURL: String) -> Bool {
-        
-        let urlRegEx = "((https|http)://)((\\w|-)+)(([.]|[/])((\\w|-)+))+"
-        let predicate = NSPredicate(format:"SELF MATCHES %@", argumentArray:[urlRegEx])
-        
-        return predicate.evaluate(with: stringURL)
+        BrowserURL.parse(stringURL) != nil
     }
     
     override func showWindow(_ sender: Any?) {
@@ -244,7 +225,7 @@ class HeliumWindowController: NSWindowController, NSWindowDelegate {
         if let searchFieldItem = window?.toolbar?.items.first(where: { item in
             item.itemIdentifier == .searchField
         }) as! SearchFieldToolbarItem? {
-            window?.makeFirstResponder(searchFieldItem.view)
+            searchFieldItem.beginSearchInteraction()
         }
     }
         

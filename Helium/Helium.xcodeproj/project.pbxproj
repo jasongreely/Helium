@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 52;
+	objectVersion = 46;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -17,7 +17,7 @@
 		4D867CD41AD6796A00681331 /* HeliumWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D867CD31AD6796A00681331 /* HeliumWindowController.swift */; };
 		4D8DAEAC1C3A41F300B212EC /* UserSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAA3EA011BE4CEC9001A471F /* UserSettings.swift */; };
 		4D8DAEB31C3A427D00B212EC /* HeliumTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D8DAEB11C3A427D00B212EC /* HeliumTests.swift */; };
-		4D8DAEB41C3A427D00B212EC /* Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 4D8DAEB21C3A427D00B212EC /* Info.plist */; };
+		AA0000000000000000000001 /* RedirectHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA0000000000000000000002 /* RedirectHandler.swift */; };
 		D750E7EF245CBEAE0033DB99 /* MenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D750E7EE245CBEAE0033DB99 /* MenuButton.swift */; };
 		D750E7F3245CC1990033DB99 /* Menu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D750E7F2245CC1990033DB99 /* Menu.swift */; };
 		D750E7F5245CC35F0033DB99 /* Section.swift in Sources */ = {isa = PBXBuildFile; fileRef = D750E7F4245CC35F0033DB99 /* Section.swift */; };
@@ -31,9 +31,6 @@
 		D7612E1D2464E62800FEA851 /* EmptyMenu.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7612E1C2464E62800FEA851 /* EmptyMenu.swift */; };
 		D769ABD8244D2DDD00215C76 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = D769ABD7244D2DDC00215C76 /* main.swift */; };
 		D769ABDE244F477100215C76 /* UserDefaultHelpers.swift in Sources */ = {isa = PBXBuildFile; fileRef = D769ABDD244F477100215C76 /* UserDefaultHelpers.swift */; };
-		D769ABE1244FE33700215C76 /* OpenCombineDispatch in Frameworks */ = {isa = PBXBuildFile; productRef = D769ABE0244FE33700215C76 /* OpenCombineDispatch */; };
-		D769ABE3244FE33700215C76 /* OpenCombineFoundation in Frameworks */ = {isa = PBXBuildFile; productRef = D769ABE2244FE33700215C76 /* OpenCombineFoundation */; };
-		D769ABE5244FE33700215C76 /* OpenCombine in Frameworks */ = {isa = PBXBuildFile; productRef = D769ABE4244FE33700215C76 /* OpenCombine */; };
 		D775434E24563AEE00AE5C8A /* HeliumWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = D775434D24563AEE00AE5C8A /* HeliumWindow.swift */; };
 		D777E0F32470A4BD004F9B44 /* Credits.rtf in Resources */ = {isa = PBXBuildFile; fileRef = D777E0F22470A4BD004F9B44 /* Credits.rtf */; };
 		D77A410A2479F23F00150830 /* ZoomVideoButtonToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D77A41092479F23F00150830 /* ZoomVideoButtonToolbarItem.swift */; };
@@ -51,6 +48,8 @@
 		D77EC7E4246E37CE00456229 /* SearchFieldToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D77EC7E3246E37CE00456229 /* SearchFieldToolbarItem.swift */; };
 		D79D520024514123008AC3FF /* WindowControllerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D79D51FF24514123008AC3FF /* WindowControllerManager.swift */; };
 		D79D52432454DB15008AC3FF /* HideToolbarButtonToolbarItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = D79D52422454DB15008AC3FF /* HideToolbarButtonToolbarItem.swift */; };
+		DF6724E430D0756A00BDD6D0 /* InteractionLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF6724E330D0756A00BDD6D0 /* InteractionLog.swift */; };
+		DFEB60B430D07D8900B4BF23 /* WindowedFullscreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = DFEB60B330D07D8900B4BF23 /* WindowedFullscreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -109,6 +108,7 @@
 		4D867CD31AD6796A00681331 /* HeliumWindowController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HeliumWindowController.swift; sourceTree = "<group>"; };
 		4D8DAEB11C3A427D00B212EC /* HeliumTests.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = HeliumTests.swift; sourceTree = "<group>"; };
 		4D8DAEB21C3A427D00B212EC /* Info.plist */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		AA0000000000000000000002 /* RedirectHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RedirectHandler.swift; sourceTree = "<group>"; };
 		AAA3EA011BE4CEC9001A471F /* UserSettings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = UserSettings.swift; sourceTree = "<group>"; };
 		D750E7EE245CBEAE0033DB99 /* MenuButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuButton.swift; sourceTree = "<group>"; };
 		D750E7F2245CC1990033DB99 /* Menu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Menu.swift; sourceTree = "<group>"; };
@@ -140,6 +140,8 @@
 		D77EC7E3246E37CE00456229 /* SearchFieldToolbarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFieldToolbarItem.swift; sourceTree = "<group>"; };
 		D79D51FF24514123008AC3FF /* WindowControllerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowControllerManager.swift; sourceTree = "<group>"; };
 		D79D52422454DB15008AC3FF /* HideToolbarButtonToolbarItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HideToolbarButtonToolbarItem.swift; sourceTree = "<group>"; };
+		DF6724E330D0756A00BDD6D0 /* InteractionLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InteractionLog.swift; sourceTree = "<group>"; };
+		DFEB60B330D07D8900B4BF23 /* WindowedFullscreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WindowedFullscreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -154,9 +156,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				D769ABE1244FE33700215C76 /* OpenCombineDispatch in Frameworks */,
-				D769ABE5244FE33700215C76 /* OpenCombine in Frameworks */,
-				D769ABE3244FE33700215C76 /* OpenCombineFoundation in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -214,6 +213,7 @@
 			isa = PBXGroup;
 			children = (
 				D769ABD7244D2DDC00215C76 /* main.swift */,
+				AA0000000000000000000002 /* RedirectHandler.swift */,
 				4D867CB61AD6781200681331 /* AppDelegate.swift */,
 				D79D51FF24514123008AC3FF /* WindowControllerManager.swift */,
 				D7754383245922AF00AE5C8A /* Menu */,
@@ -224,6 +224,7 @@
 				B34C1EC41ADE3B5E0094ADBA /* Frameworks */,
 				AAA3EA011BE4CEC9001A471F /* UserSettings.swift */,
 				D769ABDD244F477100215C76 /* UserDefaultHelpers.swift */,
+				DF6724E330D0756A00BDD6D0 /* InteractionLog.swift */,
 			);
 			path = Helium;
 			sourceTree = "<group>";
@@ -242,8 +243,7 @@
 				4D8DAEB11C3A427D00B212EC /* HeliumTests.swift */,
 				4D8DAEB21C3A427D00B212EC /* Info.plist */,
 			);
-			name = HeliumTests;
-			path = "../../../../Downloads/Helium-master/Helium/HeliumTests";
+			path = HeliumTests;
 			sourceTree = "<group>";
 		};
 		B34C1EC41ADE3B5E0094ADBA /* Frameworks */ = {
@@ -311,6 +311,7 @@
 			isa = PBXGroup;
 			children = (
 				4D867CB81AD6781200681331 /* WebViewController.swift */,
+				DFEB60B330D07D8900B4BF23 /* WindowedFullscreen.swift */,
 			);
 			path = WebView;
 			sourceTree = "<group>";
@@ -388,9 +389,6 @@
 			);
 			name = Helium;
 			packageProductDependencies = (
-				D769ABE0244FE33700215C76 /* OpenCombineDispatch */,
-				D769ABE2244FE33700215C76 /* OpenCombineFoundation */,
-				D769ABE4244FE33700215C76 /* OpenCombine */,
 			);
 			productName = Helium;
 			productReference = 4D867CB11AD6781200681331 /* Helium.app */;
@@ -459,7 +457,6 @@
 			);
 			mainGroup = 4D867CA81AD6781200681331;
 			packageReferences = (
-				D769ABDF244FE33700215C76 /* XCRemoteSwiftPackageReference "OpenCombine" */,
 			);
 			productRefGroup = 4D867CB21AD6781200681331 /* Products */;
 			projectDirPath = "";
@@ -495,7 +492,6 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				4D8DAEB41C3A427D00B212EC /* Info.plist in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -528,15 +524,18 @@
 				4D8DAEAC1C3A41F300B212EC /* UserSettings.swift in Sources */,
 				D750E7EF245CBEAE0033DB99 /* MenuButton.swift in Sources */,
 				D769ABD8244D2DDD00215C76 /* main.swift in Sources */,
+				AA0000000000000000000001 /* RedirectHandler.swift in Sources */,
 				D77EC7DC246E1EBA00456229 /* HelpMenu.swift in Sources */,
 				D750E7F9245CD9710033DB99 /* Toggle.swift in Sources */,
 				D750E7FD245CDC550033DB99 /* Binding.swift in Sources */,
 				D77EC7CA246BA4DD00456229 /* ServicesMenuButton.swift in Sources */,
+				DFEB60B430D07D8900B4BF23 /* WindowedFullscreen.swift in Sources */,
 				D750E7F3245CC1990033DB99 /* Menu.swift in Sources */,
 				D77EC7E4246E37CE00456229 /* SearchFieldToolbarItem.swift in Sources */,
 				D769ABDE244F477100215C76 /* UserDefaultHelpers.swift in Sources */,
 				D750E7FB245CDBA30033DB99 /* Picker.swift in Sources */,
 				D79D520024514123008AC3FF /* WindowControllerManager.swift in Sources */,
+				DF6724E430D0756A00BDD6D0 /* InteractionLog.swift in Sources */,
 				D77A410A2479F23F00150830 /* ZoomVideoButtonToolbarItem.swift in Sources */,
 				4D867CB91AD6781200681331 /* WebViewController.swift in Sources */,
 				D750E7F5245CC35F0033DB99 /* Section.swift in Sources */,
@@ -596,12 +595,8 @@
 				ENABLE_HARDENED_RUNTIME = YES;
 				ENABLE_TESTABILITY = YES;
 				INFOPLIST_FILE = HeliumShareExtension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.JadenGeller.Helium.HeliumShareExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -619,12 +614,8 @@
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = HeliumShareExtension/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@executable_path/../../../../Frameworks",
-				);
-				MACOSX_DEPLOYMENT_TARGET = 10.11;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @executable_path/../../../../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.JadenGeller.Helium.HeliumShareExtension;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE = "";
@@ -680,7 +671,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = macosx;
@@ -730,7 +721,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 10.13;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
@@ -755,14 +746,11 @@
 					"$(PROJECT_DIR)/Helium",
 				);
 				INFOPLIST_FILE = Helium/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				OTHER_LDFLAGS = "-Wl,-rpath,@loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.JadenGeller.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "270b78d3-965c-43ac-abb1-1c22612b453c";
+				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -785,14 +773,11 @@
 					"$(PROJECT_DIR)/Helium",
 				);
 				INFOPLIST_FILE = Helium/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
 				OTHER_LDFLAGS = "-Wl,-rpath,@loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.JadenGeller.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				PROVISIONING_PROFILE = "270b78d3-965c-43ac-abb1-1c22612b453c";
+				PROVISIONING_PROFILE = "";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 			};
 			name = Release;
@@ -815,11 +800,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = HeliumTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.JadenGeller.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -842,11 +823,7 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = HeliumTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/../Frameworks",
-					"@loader_path/../Frameworks",
-				);
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks @loader_path/../Frameworks";
 				PRODUCT_BUNDLE_IDENTIFIER = "com.JadenGeller.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
@@ -894,35 +871,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		D769ABDF244FE33700215C76 /* XCRemoteSwiftPackageReference "OpenCombine" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/broadwaylamb/OpenCombine";
-			requirement = {
-				kind = upToNextMajorVersion;
-				minimumVersion = 0.8.0;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		D769ABE0244FE33700215C76 /* OpenCombineDispatch */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D769ABDF244FE33700215C76 /* XCRemoteSwiftPackageReference "OpenCombine" */;
-			productName = OpenCombineDispatch;
-		};
-		D769ABE2244FE33700215C76 /* OpenCombineFoundation */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D769ABDF244FE33700215C76 /* XCRemoteSwiftPackageReference "OpenCombine" */;
-			productName = OpenCombineFoundation;
-		};
-		D769ABE4244FE33700215C76 /* OpenCombine */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = D769ABDF244FE33700215C76 /* XCRemoteSwiftPackageReference "OpenCombine" */;
-			productName = OpenCombine;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 4D867CA91AD6781200681331 /* Project object */;
 }

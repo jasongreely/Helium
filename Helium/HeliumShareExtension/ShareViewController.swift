@@ -1,61 +1,34 @@
-//
-//  ShareViewController.swift
-//  Share
-//
-//  Created by Kyle Carson on 10/30/15.
-//  Copyright © 2015 Jaden Geller. All rights reserved.
-//
-
 import Cocoa
+import UniformTypeIdentifiers
 
 class ShareViewController: NSViewController {
-	
-	override var nibName: String? {
-		return "ShareViewController"
-	}
-	
-	override func viewDidLoad() {
-		
-		if let item = self.extensionContext!.inputItems.first as? NSExtensionItem,
-            let attachment = item.attachments?.first,
-            attachment.hasItemConformingToTypeIdentifier("public.url")
-		{
-            attachment.loadItem(forTypeIdentifier: "public.url", options: nil)
-				{
-					(url, error) in
-					
-					if let url = url as? URL,
-                        var components = URLComponents(url: url, resolvingAgainstBaseURL: false)
-					{
-						
-						components.scheme = "helium"
-						
-						let heliumURL = components.url!
-						
-						NSWorkspace.shared.open(heliumURL)
-					}
-					
-			}
-			
-            self.extensionContext!.completeRequest(returningItems: nil, completionHandler: nil)
-			return
-		}
-		
-        let error = NSError(domain: NSCocoaErrorDomain, code: URLError.badURL.rawValue, userInfo: nil)
-        self.extensionContext!.cancelRequest(withError: error)
-	}
-	
-	func send(_ sender: AnyObject?) {
-		let outputItem = NSExtensionItem()
-		// Complete implementation by setting the appropriate value on the output item
-		
-		let outputItems = [outputItem]
-        self.extensionContext!.completeRequest(returningItems: outputItems, completionHandler: nil)
-	}
-	
-	func cancel(_ sender: AnyObject?) {
-		let cancelError = NSError(domain: NSCocoaErrorDomain, code: NSUserCancelledError, userInfo: nil)
-        self.extensionContext!.cancelRequest(withError: cancelError)
-	}
-	
+    override var nibName: NSNib.Name? { "ShareViewController" }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        guard let context = extensionContext,
+              let item = context.inputItems.first as? NSExtensionItem,
+              let attachment = item.attachments?.first,
+              attachment.hasItemConformingToTypeIdentifier(UTType.url.identifier) else {
+            extensionContext?.cancelRequest(withError: URLError(.badURL))
+            return
+        }
+
+        attachment.loadItem(forTypeIdentifier: UTType.url.identifier, options: nil) { item, error in
+            // Keep the extension alive until the URL has been handed to the application.
+            DispatchQueue.main.async {
+                guard let url = item as? URL,
+                      ["http", "https"].contains(url.scheme?.lowercased() ?? ""),
+                      let heliumURL = URL(string: "helium://" + url.absoluteString) else {
+                    context.cancelRequest(withError: error ?? URLError(.badURL))
+                    return
+                }
+                if NSWorkspace.shared.open(heliumURL) {
+                    context.completeRequest(returningItems: nil)
+                } else {
+                    context.cancelRequest(withError: URLError(.cannotOpenFile))
+                }
+            }
+        }
+    }
 }

@@ -11,6 +11,7 @@ import Cocoa
 class HeliumWindow: NSPanel {
     override init(contentRect: NSRect, styleMask style: NSWindow.StyleMask, backing backingStoreType: NSWindow.BackingStoreType, defer flag: Bool) {
         super.init(contentRect: contentRect, styleMask: style, backing: backingStoreType, defer: flag)
+        isReleasedWhenClosed = false
         level = .mainMenu
         hidesOnDeactivate = false
         hasShadow = true
@@ -26,16 +27,6 @@ class HeliumWindow: NSPanel {
  
     override var canBecomeMain: Bool {
         true
-    }
-    
-    override var isReleasedWhenClosed: Bool {
-        get {
-            true
-        }
-        @available(*, unavailable)
-        set {
-            // Ignore AppKit's attempts to set this property
-        }
     }
     
     override func makeKey() {

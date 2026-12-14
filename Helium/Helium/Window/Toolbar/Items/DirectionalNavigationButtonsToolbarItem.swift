@@ -7,8 +7,6 @@
 //
 
 import Cocoa
-import OpenCombine
-import OpenCombineFoundation
 import WebKit
 
 class DirectionalNavigationButtonsToolbarItem: NSToolbarItem {

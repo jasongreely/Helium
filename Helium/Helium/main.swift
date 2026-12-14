@@ -9,8 +9,9 @@
 import Cocoa
 
 autoreleasepool {
+    let app = HeliumApplication.shared
+    InteractionLog.shared.start()
     withExtendedLifetime(AppDelegate()) { delegate in
-        let app = NSApplication.shared
         app.servicesMenu = NSMenu(title: "Services")
         app.mainMenu = HostingMenu(rootMenu: { MenuBar() })
         // FIXME: App can't manage windows menu

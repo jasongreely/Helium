@@ -10,6 +10,9 @@ import Cocoa
 
 struct HelpMenu: Menu {
     var body: Menu {
-        Button("\(Bundle.main.name) Help", action: #selector(NSApplication.showHelp(_:)))
+        List {
+            Button("\(Bundle.main.name) Help", action: #selector(NSApplication.showHelp(_:)))
+            Button("Show Interaction Logs", action: #selector(AppDelegate.showInteractionLogs(_:)))
+        }
     }
 }

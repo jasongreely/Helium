@@ -16,7 +16,7 @@ class ZoomVideoButtonToolbarItem: NSToolbarItem {
     let model: Model
     init(model: Model) {
         self.model = model
-        super.init(itemIdentifier: .directionalNavigationButtons)
+        super.init(itemIdentifier: .zoomVideoToolbarButton)
         let control = NSSegmentedControl() // FIXME: Why is this segmented?
         control.trackingMode = .momentary
         control.isContinuous = false
@@ -24,6 +24,7 @@ class ZoomVideoButtonToolbarItem: NSToolbarItem {
         control.target = self
         control.action = #selector(zoomVideo(_:))
         control.setImage(NSImage(named: NSImage.exitFullScreenTemplateName), forSegment: 0)
+        control.toolTip = "Expand video to fill window / Restore page"
         view = control
     }
     

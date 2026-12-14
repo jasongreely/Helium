@@ -37,9 +37,7 @@ class BrowserToolbar: NSToolbar, NSToolbarDelegate {
     func toolbarDefaultItemIdentifiers(_ toolbar: NSToolbar) -> [NSToolbarItem.Identifier] {
         [
             .directionalNavigationButtons,
-            .flexibleSpace,
             .searchField,
-            .flexibleSpace,
             .zoomVideoToolbarButton,
             .hideToolbarButton
         ]
@@ -56,7 +54,7 @@ class BrowserToolbar: NSToolbar, NSToolbarDelegate {
         case .zoomVideoToolbarButton:
             return ZoomVideoButtonToolbarItem(model: model.zoomVideoToolbarButtonModel)
         default:
-            fatalError("Unexpected itemIdentifier")
+            return nil
         }
     }
 }
